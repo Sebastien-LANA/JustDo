@@ -1,0 +1,828 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ISO C Compiler 
+                                      3 ; Version 4.3.2 #14228 (Linux)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module player
+                                      6 	.optsdcc -msm83
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _player_destroy
+                                     12 	.globl _player_draw
+                                     13 	.globl _player_animate
+                                     14 	.globl _player_update
+                                     15 	.globl _player_jump
+                                     16 	.globl _player_walk_right
+                                     17 	.globl _player_walk_left
+                                     18 	.globl _set_sprite_data
+                                     19 	.globl _free
+                                     20 	.globl _malloc
+                                     21 	.globl _player_create
+                                     22 ;--------------------------------------------------------
+                                     23 ; special function registers
+                                     24 ;--------------------------------------------------------
+                                     25 ;--------------------------------------------------------
+                                     26 ; ram data
+                                     27 ;--------------------------------------------------------
+                                     28 	.area _DATA
+                                     29 ;--------------------------------------------------------
+                                     30 ; ram data
+                                     31 ;--------------------------------------------------------
+                                     32 	.area _INITIALIZED
+                                     33 ;--------------------------------------------------------
+                                     34 ; absolute external ram data
+                                     35 ;--------------------------------------------------------
+                                     36 	.area _DABS (ABS)
+                                     37 ;--------------------------------------------------------
+                                     38 ; global & static initialisations
+                                     39 ;--------------------------------------------------------
+                                     40 	.area _HOME
+                                     41 	.area _GSINIT
+                                     42 	.area _GSFINAL
+                                     43 	.area _GSINIT
+                                     44 ;--------------------------------------------------------
+                                     45 ; Home
+                                     46 ;--------------------------------------------------------
+                                     47 	.area _HOME
+                                     48 	.area _HOME
+                                     49 ;--------------------------------------------------------
+                                     50 ; code
+                                     51 ;--------------------------------------------------------
+                                     52 	.area _CODE
+                                     53 ;src/player/player.c:11: void player_walk_left(game_t *game) {
+                                     54 ;	---------------------------------
+                                     55 ; Function player_walk_left
+                                     56 ; ---------------------------------
+      000000                         57 _player_walk_left::
+      000000 6B               [ 4]   58 	ld	l, e
+                                     59 ;	spillPairReg hl
+                                     60 ;	spillPairReg hl
+      000001 62               [ 4]   61 	ld	h, d
+                                     62 ;	spillPairReg hl
+                                     63 ;	spillPairReg hl
+                                     64 ;src/player/player.c:12: game->player->x -= 2;
+      000002 2A               [ 8]   65 	ld	a, (hl+)
+      000003 4F               [ 4]   66 	ld	c, a
+      000004 46               [ 8]   67 	ld	b, (hl)
+      000005 69               [ 4]   68 	ld	l, c
+      000006 60               [ 4]   69 	ld	h, b
+      000007 23               [ 8]   70 	inc	hl
+      000008 3A               [ 8]   71 	ld	a,	(hl-)
+                                     72 ;	spillPairReg hl
+      000009 5E               [ 8]   73 	ld	e, (hl)
+      00000A 57               [ 4]   74 	ld	d, a
+      00000B 1B               [ 8]   75 	dec	de
+      00000C 1B               [ 8]   76 	dec	de
+      00000D 7B               [ 4]   77 	ld	a, e
+      00000E 02               [ 8]   78 	ld	(bc), a
+      00000F 03               [ 8]   79 	inc	bc
+      000010 7A               [ 4]   80 	ld	a, d
+      000011 02               [ 8]   81 	ld	(bc), a
+                                     82 ;src/player/player.c:13: }
+      000012 C9               [16]   83 	ret
+                                     84 ;src/player/player.c:15: void player_walk_right(game_t *game) {
+                                     85 ;	---------------------------------
+                                     86 ; Function player_walk_right
+                                     87 ; ---------------------------------
+      000013                         88 _player_walk_right::
+      000013 6B               [ 4]   89 	ld	l, e
+                                     90 ;	spillPairReg hl
+                                     91 ;	spillPairReg hl
+      000014 62               [ 4]   92 	ld	h, d
+                                     93 ;	spillPairReg hl
+                                     94 ;	spillPairReg hl
+                                     95 ;src/player/player.c:16: game->player->x += 2;
+      000015 2A               [ 8]   96 	ld	a, (hl+)
+      000016 4F               [ 4]   97 	ld	c, a
+      000017 46               [ 8]   98 	ld	b, (hl)
+      000018 69               [ 4]   99 	ld	l, c
+      000019 60               [ 4]  100 	ld	h, b
+      00001A 23               [ 8]  101 	inc	hl
+      00001B 3A               [ 8]  102 	ld	a,	(hl-)
+                                    103 ;	spillPairReg hl
+      00001C 5E               [ 8]  104 	ld	e, (hl)
+      00001D 57               [ 4]  105 	ld	d, a
+      00001E 13               [ 8]  106 	inc	de
+      00001F 13               [ 8]  107 	inc	de
+      000020 7B               [ 4]  108 	ld	a, e
+      000021 02               [ 8]  109 	ld	(bc), a
+      000022 03               [ 8]  110 	inc	bc
+      000023 7A               [ 4]  111 	ld	a, d
+      000024 02               [ 8]  112 	ld	(bc), a
+                                    113 ;src/player/player.c:17: }
+      000025 C9               [16]  114 	ret
+                                    115 ;src/player/player.c:19: void player_jump(game_t *game) {
+                                    116 ;	---------------------------------
+                                    117 ; Function player_jump
+                                    118 ; ---------------------------------
+      000026                        119 _player_jump::
+      000026 6B               [ 4]  120 	ld	l, e
+                                    121 ;	spillPairReg hl
+                                    122 ;	spillPairReg hl
+      000027 62               [ 4]  123 	ld	h, d
+                                    124 ;	spillPairReg hl
+                                    125 ;	spillPairReg hl
+                                    126 ;src/player/player.c:20: if(game->player->y == 100) {
+      000028 2A               [ 8]  127 	ld	a, (hl+)
+      000029 4F               [ 4]  128 	ld	c, a
+      00002A 46               [ 8]  129 	ld	b, (hl)
+      00002B 69               [ 4]  130 	ld	l, c
+                                    131 ;	spillPairReg hl
+                                    132 ;	spillPairReg hl
+      00002C 60               [ 4]  133 	ld	h, b
+                                    134 ;	spillPairReg hl
+                                    135 ;	spillPairReg hl
+      00002D 23               [ 8]  136 	inc	hl
+      00002E 23               [ 8]  137 	inc	hl
+      00002F 2A               [ 8]  138 	ld	a,	(hl+)
+      000030 66               [ 8]  139 	ld	h, (hl)
+                                    140 ;	spillPairReg hl
+                                    141 ;	spillPairReg hl
+                                    142 ;	spillPairReg hl
+      000031 D6 64            [ 8]  143 	sub	a, #0x64
+      000033 B4               [ 4]  144 	or	a, h
+      000034 C0               [20]  145 	ret	NZ
+                                    146 ;src/player/player.c:21: game->player->yVelocity -= 10;
+      000035 21 06 00         [12]  147 	ld	hl, #0x0006
+      000038 09               [ 8]  148 	add	hl, bc
+      000039 4D               [ 4]  149 	ld	c,l
+      00003A 44               [ 4]  150 	ld	b,h
+      00003B 2A               [ 8]  151 	ld	a,	(hl+)
+      00003C 66               [ 8]  152 	ld	h, (hl)
+                                    153 ;	spillPairReg hl
+                                    154 ;	spillPairReg hl
+                                    155 ;	spillPairReg hl
+      00003D C6 F6            [ 8]  156 	add	a, #0xf6
+      00003F 5F               [ 4]  157 	ld	e, a
+      000040 7C               [ 4]  158 	ld	a, h
+      000041 CE FF            [ 8]  159 	adc	a, #0xff
+      000043 57               [ 4]  160 	ld	d, a
+      000044 7B               [ 4]  161 	ld	a, e
+      000045 02               [ 8]  162 	ld	(bc), a
+      000046 03               [ 8]  163 	inc	bc
+      000047 7A               [ 4]  164 	ld	a, d
+      000048 02               [ 8]  165 	ld	(bc), a
+                                    166 ;src/player/player.c:23: }
+      000049 C9               [16]  167 	ret
+                                    168 ;src/player/player.c:25: void player_update(player_t *self) {
+                                    169 ;	---------------------------------
+                                    170 ; Function player_update
+                                    171 ; ---------------------------------
+      00004A                        172 _player_update::
+      00004A E8 FA            [16]  173 	add	sp, #-6
+      00004C F8 04            [12]  174 	ldhl	sp,	#4
+      00004E 7B               [ 4]  175 	ld	a, e
+      00004F 22               [ 8]  176 	ld	(hl+), a
+                                    177 ;src/player/player.c:26: self->yVelocity += 1;
+      000050 7A               [ 4]  178 	ld	a, d
+      000051 32               [ 8]  179 	ld	(hl-), a
+      000052 2A               [ 8]  180 	ld	a, (hl+)
+      000053 5F               [ 4]  181 	ld	e, a
+      000054 56               [ 8]  182 	ld	d, (hl)
+      000055 21 06 00         [12]  183 	ld	hl, #0x0006
+      000058 19               [ 8]  184 	add	hl, de
+      000059 33               [ 8]  185 	inc	sp
+      00005A 33               [ 8]  186 	inc	sp
+      00005B 5D               [ 4]  187 	ld	e, l
+      00005C 54               [ 4]  188 	ld	d, h
+      00005D D5               [16]  189 	push	de
+      00005E 1A               [ 8]  190 	ld	a, (de)
+      00005F 4F               [ 4]  191 	ld	c, a
+      000060 13               [ 8]  192 	inc	de
+      000061 1A               [ 8]  193 	ld	a, (de)
+      000062 47               [ 4]  194 	ld	b, a
+      000063 03               [ 8]  195 	inc	bc
+      000064 E1               [12]  196 	pop	hl
+      000065 E5               [16]  197 	push	hl
+      000066 79               [ 4]  198 	ld	a, c
+      000067 22               [ 8]  199 	ld	(hl+), a
+      000068 70               [ 8]  200 	ld	(hl), b
+                                    201 ;src/player/player.c:27: self->y += self->yVelocity;
+      000069 F8 04            [12]  202 	ldhl	sp,#4
+      00006B 2A               [ 8]  203 	ld	a, (hl+)
+      00006C 5F               [ 4]  204 	ld	e, a
+      00006D 56               [ 8]  205 	ld	d, (hl)
+      00006E 21 02 00         [12]  206 	ld	hl, #0x0002
+      000071 19               [ 8]  207 	add	hl, de
+      000072 E5               [16]  208 	push	hl
+      000073 7D               [ 4]  209 	ld	a, l
+      000074 F8 04            [12]  210 	ldhl	sp,	#4
+      000076 77               [ 8]  211 	ld	(hl), a
+      000077 E1               [12]  212 	pop	hl
+      000078 7C               [ 4]  213 	ld	a, h
+      000079 F8 03            [12]  214 	ldhl	sp,	#3
+      00007B 32               [ 8]  215 	ld	(hl-), a
+      00007C 2A               [ 8]  216 	ld	a, (hl+)
+      00007D 5F               [ 4]  217 	ld	e, a
+      00007E 56               [ 8]  218 	ld	d, (hl)
+      00007F 1A               [ 8]  219 	ld	a, (de)
+      000080 6F               [ 4]  220 	ld	l, a
+                                    221 ;	spillPairReg hl
+                                    222 ;	spillPairReg hl
+      000081 13               [ 8]  223 	inc	de
+      000082 1A               [ 8]  224 	ld	a, (de)
+      000083 67               [ 4]  225 	ld	h, a
+                                    226 ;	spillPairReg hl
+                                    227 ;	spillPairReg hl
+      000084 09               [ 8]  228 	add	hl, bc
+      000085 4D               [ 4]  229 	ld	c, l
+      000086 44               [ 4]  230 	ld	b, h
+      000087 F8 02            [12]  231 	ldhl	sp,	#2
+      000089 2A               [ 8]  232 	ld	a,	(hl+)
+      00008A 66               [ 8]  233 	ld	h, (hl)
+      00008B 6F               [ 4]  234 	ld	l, a
+      00008C 79               [ 4]  235 	ld	a, c
+      00008D 22               [ 8]  236 	ld	(hl+), a
+      00008E 70               [ 8]  237 	ld	(hl), b
+                                    238 ;src/player/player.c:28: if (self->y > 100) {
+      00008F 58               [ 4]  239 	ld	e, b
+      000090 16 00            [ 8]  240 	ld	d, #0x00
+      000092 3E 64            [ 8]  241 	ld	a, #0x64
+      000094 B9               [ 4]  242 	cp	a, c
+      000095 3E 00            [ 8]  243 	ld	a, #0x00
+      000097 98               [ 4]  244 	sbc	a, b
+      000098 CB 7B            [ 8]  245 	bit	7, e
+      00009A 28 07            [12]  246 	jr	Z, 00112$
+      00009C CB 7A            [ 8]  247 	bit	7, d
+      00009E 20 08            [12]  248 	jr	NZ, 00113$
+      0000A0 BF               [ 4]  249 	cp	a, a
+      0000A1 18 05            [12]  250 	jr	00113$
+      0000A3                        251 00112$:
+      0000A3 CB 7A            [ 8]  252 	bit	7, d
+      0000A5 28 01            [12]  253 	jr	Z, 00113$
+      0000A7 37               [ 4]  254 	scf
+      0000A8                        255 00113$:
+      0000A8 30 0F            [12]  256 	jr	NC, 00102$
+                                    257 ;src/player/player.c:29: self->y = 100;
+      0000AA F8 02            [12]  258 	ldhl	sp,	#2
+      0000AC 2A               [ 8]  259 	ld	a,	(hl+)
+      0000AD 66               [ 8]  260 	ld	h, (hl)
+      0000AE 6F               [ 4]  261 	ld	l, a
+      0000AF 3E 64            [ 8]  262 	ld	a, #0x64
+      0000B1 22               [ 8]  263 	ld	(hl+), a
+      0000B2 36 00            [12]  264 	ld	(hl), #0x00
+                                    265 ;src/player/player.c:30: self->yVelocity = 0;
+      0000B4 E1               [12]  266 	pop	hl
+      0000B5 E5               [16]  267 	push	hl
+      0000B6 AF               [ 4]  268 	xor	a, a
+      0000B7 22               [ 8]  269 	ld	(hl+), a
+      0000B8 77               [ 8]  270 	ld	(hl), a
+      0000B9                        271 00102$:
+                                    272 ;src/player/player.c:32: self->animate(self);
+      0000B9 F8 04            [12]  273 	ldhl	sp,#4
+      0000BB 2A               [ 8]  274 	ld	a, (hl+)
+      0000BC 5F               [ 4]  275 	ld	e, a
+      0000BD 56               [ 8]  276 	ld	d, (hl)
+      0000BE 21 1A 00         [12]  277 	ld	hl, #0x001a
+      0000C1 19               [ 8]  278 	add	hl, de
+      0000C2 2A               [ 8]  279 	ld	a, (hl+)
+      0000C3 4F               [ 4]  280 	ld	c, a
+      0000C4 46               [ 8]  281 	ld	b, (hl)
+      0000C5 F8 04            [12]  282 	ldhl	sp,	#4
+      0000C7 2A               [ 8]  283 	ld	a, (hl+)
+      0000C8 5F               [ 4]  284 	ld	e, a
+      0000C9 56               [ 8]  285 	ld	d, (hl)
+      0000CA 69               [ 4]  286 	ld	l, c
+                                    287 ;	spillPairReg hl
+                                    288 ;	spillPairReg hl
+      0000CB 60               [ 4]  289 	ld	h, b
+                                    290 ;	spillPairReg hl
+                                    291 ;	spillPairReg hl
+      0000CC CDr00r00         [24]  292 	call	___sdcc_call_hl
+                                    293 ;src/player/player.c:33: }
+      0000CF E8 06            [16]  294 	add	sp, #6
+      0000D1 C9               [16]  295 	ret
+                                    296 ;src/player/player.c:35: void player_animate(player_t *self) {
+                                    297 ;	---------------------------------
+                                    298 ; Function player_animate
+                                    299 ; ---------------------------------
+      0000D2                        300 _player_animate::
+      0000D2 E8 F4            [16]  301 	add	sp, #-12
+      0000D4 4B               [ 4]  302 	ld	c, e
+      0000D5 42               [ 4]  303 	ld	b, d
+                                    304 ;src/player/player.c:36: self->timer += 1;
+      0000D6 21 0E 00         [12]  305 	ld	hl, #0x000e
+      0000D9 09               [ 8]  306 	add	hl, bc
+      0000DA E5               [16]  307 	push	hl
+      0000DB 7D               [ 4]  308 	ld	a, l
+      0000DC F8 04            [12]  309 	ldhl	sp,	#4
+      0000DE 77               [ 8]  310 	ld	(hl), a
+      0000DF E1               [12]  311 	pop	hl
+      0000E0 7C               [ 4]  312 	ld	a, h
+      0000E1 F8 03            [12]  313 	ldhl	sp,	#3
+      0000E3 32               [ 8]  314 	ld	(hl-), a
+      0000E4 2A               [ 8]  315 	ld	a, (hl+)
+      0000E5 5F               [ 4]  316 	ld	e, a
+      0000E6 56               [ 8]  317 	ld	d, (hl)
+      0000E7 1A               [ 8]  318 	ld	a, (de)
+      0000E8 F8 0A            [12]  319 	ldhl	sp,	#10
+      0000EA 22               [ 8]  320 	ld	(hl+), a
+      0000EB 13               [ 8]  321 	inc	de
+      0000EC 1A               [ 8]  322 	ld	a, (de)
+      0000ED 32               [ 8]  323 	ld	(hl-), a
+      0000EE 2A               [ 8]  324 	ld	a, (hl+)
+      0000EF 5F               [ 4]  325 	ld	e, a
+      0000F0 56               [ 8]  326 	ld	d, (hl)
+      0000F1 6B               [ 4]  327 	ld	l, e
+      0000F2 62               [ 4]  328 	ld	h, d
+      0000F3 23               [ 8]  329 	inc	hl
+      0000F4 E5               [16]  330 	push	hl
+      0000F5 7D               [ 4]  331 	ld	a, l
+      0000F6 F8 06            [12]  332 	ldhl	sp,	#6
+      0000F8 77               [ 8]  333 	ld	(hl), a
+      0000F9 E1               [12]  334 	pop	hl
+      0000FA 7C               [ 4]  335 	ld	a, h
+      0000FB F8 05            [12]  336 	ldhl	sp,	#5
+      0000FD 32               [ 8]  337 	ld	(hl-), a
+      0000FE 2B               [ 8]  338 	dec	hl
+      0000FF 2B               [ 8]  339 	dec	hl
+      000100 2A               [ 8]  340 	ld	a, (hl+)
+      000101 5F               [ 4]  341 	ld	e, a
+      000102 2A               [ 8]  342 	ld	a, (hl+)
+      000103 57               [ 4]  343 	ld	d, a
+      000104 2A               [ 8]  344 	ld	a, (hl+)
+      000105 12               [ 8]  345 	ld	(de), a
+      000106 13               [ 8]  346 	inc	de
+      000107 7E               [ 8]  347 	ld	a, (hl)
+      000108 12               [ 8]  348 	ld	(de), a
+                                    349 ;src/player/player.c:37: if (self->timer > ANIMATION_DATA.frameTiming[self->frame]){
+      000109 21 0A 00         [12]  350 	ld	hl, #0x000a
+      00010C 09               [ 8]  351 	add	hl, bc
+      00010D E5               [16]  352 	push	hl
+      00010E 7D               [ 4]  353 	ld	a, l
+      00010F F8 08            [12]  354 	ldhl	sp,	#8
+      000111 77               [ 8]  355 	ld	(hl), a
+      000112 E1               [12]  356 	pop	hl
+      000113 7C               [ 4]  357 	ld	a, h
+      000114 F8 07            [12]  358 	ldhl	sp,	#7
+      000116 32               [ 8]  359 	ld	(hl-), a
+      000117 2A               [ 8]  360 	ld	a, (hl+)
+      000118 5F               [ 4]  361 	ld	e, a
+      000119 56               [ 8]  362 	ld	d, (hl)
+      00011A 1A               [ 8]  363 	ld	a, (de)
+      00011B 6F               [ 4]  364 	ld	l, a
+                                    365 ;	spillPairReg hl
+                                    366 ;	spillPairReg hl
+      00011C 13               [ 8]  367 	inc	de
+      00011D 1A               [ 8]  368 	ld	a, (de)
+      00011E 67               [ 4]  369 	ld	h, a
+      00011F 29               [ 8]  370 	add	hl, hl
+      000120 29               [ 8]  371 	add	hl, hl
+      000121 29               [ 8]  372 	add	hl, hl
+      000122 11r00r00         [12]  373 	ld	de, #_playerAnimationTable
+      000125 19               [ 8]  374 	add	hl, de
+      000126 23               [ 8]  375 	inc	hl
+      000127 23               [ 8]  376 	inc	hl
+      000128 23               [ 8]  377 	inc	hl
+      000129 23               [ 8]  378 	inc	hl
+      00012A 5D               [ 4]  379 	ld	e, l
+      00012B 54               [ 4]  380 	ld	d, h
+      00012C 1A               [ 8]  381 	ld	a, (de)
+      00012D F8 00            [12]  382 	ldhl	sp,	#0
+      00012F 22               [ 8]  383 	ld	(hl+), a
+      000130 13               [ 8]  384 	inc	de
+      000131 1A               [ 8]  385 	ld	a, (de)
+      000132 77               [ 8]  386 	ld	(hl), a
+      000133 21 0C 00         [12]  387 	ld	hl, #0x000c
+      000136 09               [ 8]  388 	add	hl, bc
+      000137 E5               [16]  389 	push	hl
+      000138 7D               [ 4]  390 	ld	a, l
+      000139 F8 0A            [12]  391 	ldhl	sp,	#10
+      00013B 77               [ 8]  392 	ld	(hl), a
+      00013C E1               [12]  393 	pop	hl
+      00013D 7C               [ 4]  394 	ld	a, h
+      00013E F8 09            [12]  395 	ldhl	sp,	#9
+      000140 32               [ 8]  396 	ld	(hl-), a
+      000141 2A               [ 8]  397 	ld	a, (hl+)
+      000142 5F               [ 4]  398 	ld	e, a
+      000143 56               [ 8]  399 	ld	d, (hl)
+      000144 1A               [ 8]  400 	ld	a, (de)
+      000145 6F               [ 4]  401 	ld	l, a
+                                    402 ;	spillPairReg hl
+                                    403 ;	spillPairReg hl
+      000146 13               [ 8]  404 	inc	de
+      000147 1A               [ 8]  405 	ld	a, (de)
+      000148 67               [ 4]  406 	ld	h, a
+                                    407 ;	spillPairReg hl
+                                    408 ;	spillPairReg hl
+      000149 29               [ 8]  409 	add	hl, hl
+      00014A 5D               [ 4]  410 	ld	e, l
+      00014B 54               [ 4]  411 	ld	d, h
+      00014C E1               [12]  412 	pop	hl
+      00014D E5               [16]  413 	push	hl
+      00014E 19               [ 8]  414 	add	hl, de
+      00014F E5               [16]  415 	push	hl
+      000150 7D               [ 4]  416 	ld	a, l
+      000151 F8 0C            [12]  417 	ldhl	sp,	#12
+      000153 77               [ 8]  418 	ld	(hl), a
+      000154 E1               [12]  419 	pop	hl
+      000155 7C               [ 4]  420 	ld	a, h
+      000156 F8 0B            [12]  421 	ldhl	sp,	#11
+      000158 32               [ 8]  422 	ld	(hl-), a
+      000159 2A               [ 8]  423 	ld	a, (hl+)
+      00015A 5F               [ 4]  424 	ld	e, a
+      00015B 3A               [ 8]  425 	ld	a, (hl-)
+      00015C 57               [ 4]  426 	ld	d, a
+      00015D 1A               [ 8]  427 	ld	a, (de)
+      00015E 22               [ 8]  428 	ld	(hl+), a
+      00015F 13               [ 8]  429 	inc	de
+      000160 1A               [ 8]  430 	ld	a, (de)
+      000161 77               [ 8]  431 	ld	(hl), a
+      000162 F8 0A            [12]  432 	ldhl	sp,	#10
+      000164 5D               [ 4]  433 	ld	e, l
+      000165 54               [ 4]  434 	ld	d, h
+      000166 F8 04            [12]  435 	ldhl	sp,	#4
+      000168 1A               [ 8]  436 	ld	a, (de)
+      000169 13               [ 8]  437 	inc	de
+      00016A 96               [ 8]  438 	sub	a, (hl)
+      00016B 23               [ 8]  439 	inc	hl
+      00016C 1A               [ 8]  440 	ld	a, (de)
+      00016D 9E               [ 8]  441 	sbc	a, (hl)
+      00016E D2rF8r01         [16]  442 	jp	NC, 00106$
+                                    443 ;src/player/player.c:38: self->timer = 0;
+      000171 F8 02            [12]  444 	ldhl	sp,	#2
+      000173 2A               [ 8]  445 	ld	a,	(hl+)
+      000174 66               [ 8]  446 	ld	h, (hl)
+      000175 6F               [ 4]  447 	ld	l, a
+      000176 AF               [ 4]  448 	xor	a, a
+      000177 22               [ 8]  449 	ld	(hl+), a
+      000178 77               [ 8]  450 	ld	(hl), a
+                                    451 ;src/player/player.c:39: if (self->frame + 1 >= ANIMATION_DATA.frameNumber) {
+      000179 F8 08            [12]  452 	ldhl	sp,#8
+      00017B 2A               [ 8]  453 	ld	a, (hl+)
+      00017C 5F               [ 4]  454 	ld	e, a
+      00017D 2A               [ 8]  455 	ld	a, (hl+)
+      00017E 57               [ 4]  456 	ld	d, a
+      00017F 1A               [ 8]  457 	ld	a, (de)
+      000180 22               [ 8]  458 	ld	(hl+), a
+      000181 13               [ 8]  459 	inc	de
+      000182 1A               [ 8]  460 	ld	a, (de)
+      000183 32               [ 8]  461 	ld	(hl-), a
+      000184 2A               [ 8]  462 	ld	a, (hl+)
+      000185 5F               [ 4]  463 	ld	e, a
+      000186 56               [ 8]  464 	ld	d, (hl)
+      000187 6B               [ 4]  465 	ld	l, e
+      000188 62               [ 4]  466 	ld	h, d
+      000189 23               [ 8]  467 	inc	hl
+      00018A E5               [16]  468 	push	hl
+      00018B 7D               [ 4]  469 	ld	a, l
+      00018C F8 06            [12]  470 	ldhl	sp,	#6
+      00018E 77               [ 8]  471 	ld	(hl), a
+      00018F E1               [12]  472 	pop	hl
+      000190 7C               [ 4]  473 	ld	a, h
+      000191 F8 05            [12]  474 	ldhl	sp,	#5
+      000193 22               [ 8]  475 	ld	(hl+), a
+      000194 2A               [ 8]  476 	ld	a, (hl+)
+      000195 5F               [ 4]  477 	ld	e, a
+      000196 56               [ 8]  478 	ld	d, (hl)
+      000197 1A               [ 8]  479 	ld	a, (de)
+      000198 6F               [ 4]  480 	ld	l, a
+                                    481 ;	spillPairReg hl
+                                    482 ;	spillPairReg hl
+      000199 13               [ 8]  483 	inc	de
+      00019A 1A               [ 8]  484 	ld	a, (de)
+      00019B 67               [ 4]  485 	ld	h, a
+      00019C 29               [ 8]  486 	add	hl, hl
+      00019D 29               [ 8]  487 	add	hl, hl
+      00019E 29               [ 8]  488 	add	hl, hl
+      00019F 11r00r00         [12]  489 	ld	de, #_playerAnimationTable
+      0001A2 19               [ 8]  490 	add	hl, de
+      0001A3 5D               [ 4]  491 	ld	e, l
+      0001A4 54               [ 4]  492 	ld	d, h
+      0001A5 1A               [ 8]  493 	ld	a, (de)
+      0001A6 F8 0A            [12]  494 	ldhl	sp,	#10
+      0001A8 22               [ 8]  495 	ld	(hl+), a
+      0001A9 13               [ 8]  496 	inc	de
+      0001AA 1A               [ 8]  497 	ld	a, (de)
+      0001AB 77               [ 8]  498 	ld	(hl), a
+      0001AC F8 04            [12]  499 	ldhl	sp,	#4
+      0001AE 5D               [ 4]  500 	ld	e, l
+      0001AF 54               [ 4]  501 	ld	d, h
+      0001B0 F8 0A            [12]  502 	ldhl	sp,	#10
+      0001B2 1A               [ 8]  503 	ld	a, (de)
+      0001B3 13               [ 8]  504 	inc	de
+      0001B4 96               [ 8]  505 	sub	a, (hl)
+      0001B5 23               [ 8]  506 	inc	hl
+      0001B6 1A               [ 8]  507 	ld	a, (de)
+      0001B7 9E               [ 8]  508 	sbc	a, (hl)
+      0001B8 38 0A            [12]  509 	jr	C, 00102$
+                                    510 ;src/player/player.c:40: self->frame = 0;
+      0001BA F8 08            [12]  511 	ldhl	sp,	#8
+      0001BC 2A               [ 8]  512 	ld	a,	(hl+)
+      0001BD 66               [ 8]  513 	ld	h, (hl)
+      0001BE 6F               [ 4]  514 	ld	l, a
+      0001BF AF               [ 4]  515 	xor	a, a
+      0001C0 22               [ 8]  516 	ld	(hl+), a
+      0001C1 77               [ 8]  517 	ld	(hl), a
+      0001C2 18 0C            [12]  518 	jr	00103$
+      0001C4                        519 00102$:
+                                    520 ;src/player/player.c:42: self->frame += 1;
+      0001C4 F8 08            [12]  521 	ldhl	sp,#8
+      0001C6 2A               [ 8]  522 	ld	a, (hl+)
+      0001C7 5F               [ 4]  523 	ld	e, a
+      0001C8 56               [ 8]  524 	ld	d, (hl)
+      0001C9 F8 04            [12]  525 	ldhl	sp,	#4
+      0001CB 2A               [ 8]  526 	ld	a, (hl+)
+      0001CC 12               [ 8]  527 	ld	(de), a
+      0001CD 13               [ 8]  528 	inc	de
+      0001CE 7E               [ 8]  529 	ld	a, (hl)
+      0001CF 12               [ 8]  530 	ld	(de), a
+      0001D0                        531 00103$:
+                                    532 ;src/player/player.c:44: set_sprite_data(0, self->tileNumber, ANIMATION_DATA.animation);
+      0001D0 F8 06            [12]  533 	ldhl	sp,#6
+      0001D2 2A               [ 8]  534 	ld	a, (hl+)
+      0001D3 5F               [ 4]  535 	ld	e, a
+      0001D4 56               [ 8]  536 	ld	d, (hl)
+      0001D5 1A               [ 8]  537 	ld	a, (de)
+      0001D6 6F               [ 4]  538 	ld	l, a
+                                    539 ;	spillPairReg hl
+                                    540 ;	spillPairReg hl
+      0001D7 13               [ 8]  541 	inc	de
+      0001D8 1A               [ 8]  542 	ld	a, (de)
+      0001D9 67               [ 4]  543 	ld	h, a
+      0001DA 29               [ 8]  544 	add	hl, hl
+      0001DB 29               [ 8]  545 	add	hl, hl
+      0001DC 29               [ 8]  546 	add	hl, hl
+      0001DD 11r00r00         [12]  547 	ld	de, #_playerAnimationTable
+      0001E0 19               [ 8]  548 	add	hl, de
+      0001E1 23               [ 8]  549 	inc	hl
+      0001E2 23               [ 8]  550 	inc	hl
+      0001E3 2A               [ 8]  551 	ld	a,	(hl+)
+      0001E4 66               [ 8]  552 	ld	h, (hl)
+                                    553 ;	spillPairReg hl
+      0001E5 6F               [ 4]  554 	ld	l, a
+                                    555 ;	spillPairReg hl
+                                    556 ;	spillPairReg hl
+      0001E6 79               [ 4]  557 	ld	a, c
+      0001E7 C6 08            [ 8]  558 	add	a, #0x08
+      0001E9 4F               [ 4]  559 	ld	c, a
+      0001EA 30 01            [12]  560 	jr	NC, 00122$
+      0001EC 04               [ 4]  561 	inc	b
+      0001ED                        562 00122$:
+      0001ED 0A               [ 8]  563 	ld	a, (bc)
+      0001EE E5               [16]  564 	push	hl
+      0001EF 67               [ 4]  565 	ld	h, a
+      0001F0 2E 00            [ 8]  566 	ld	l, #0x00
+      0001F2 E5               [16]  567 	push	hl
+      0001F3 CDr00r00         [24]  568 	call	_set_sprite_data
+      0001F6 E8 04            [16]  569 	add	sp, #4
+      0001F8                        570 00106$:
+                                    571 ;src/player/player.c:46: }
+      0001F8 E8 0C            [16]  572 	add	sp, #12
+      0001FA C9               [16]  573 	ret
+                                    574 ;src/player/player.c:48: void player_draw(player_t *self) {
+                                    575 ;	---------------------------------
+                                    576 ; Function player_draw
+                                    577 ; ---------------------------------
+      0001FB                        578 _player_draw::
+                                    579 ;src/player/player.c:49: move_metasprite_ex(ANIMATION_DATA.metasprite, 0, 0, 0, self->x, self->y);
+      0001FB 6B               [ 4]  580 	ld	l, e
+                                    581 ;	spillPairReg hl
+                                    582 ;	spillPairReg hl
+      0001FC 62               [ 4]  583 	ld	h, d
+                                    584 ;	spillPairReg hl
+                                    585 ;	spillPairReg hl
+      0001FD 23               [ 8]  586 	inc	hl
+      0001FE 23               [ 8]  587 	inc	hl
+      0001FF 46               [ 8]  588 	ld	b, (hl)
+      000200 1A               [ 8]  589 	ld	a, (de)
+      000201 4F               [ 4]  590 	ld	c, a
+      000202 21 0A 00         [12]  591 	ld	hl, #0x000a
+      000205 19               [ 8]  592 	add	hl, de
+      000206 2A               [ 8]  593 	ld	a, (hl+)
+      000207 66               [ 8]  594 	ld	h, (hl)
+                                    595 ;	spillPairReg hl
+      000208 6F               [ 4]  596 	ld	l, a
+      000209 29               [ 8]  597 	add	hl, hl
+      00020A 29               [ 8]  598 	add	hl, hl
+      00020B 29               [ 8]  599 	add	hl, hl
+      00020C 11r00r00         [12]  600 	ld	de, #_playerAnimationTable
+      00020F 19               [ 8]  601 	add	hl, de
+      000210 11 06 00         [12]  602 	ld	de, #0x0006
+      000213 19               [ 8]  603 	add	hl, de
+      000214 2A               [ 8]  604 	ld	a, (hl+)
+      000215 6E               [ 8]  605 	ld	l, (hl)
+                                    606 ;	spillPairReg hl
+                                    607 ;/opt/gbdk/include/gb/metasprites.h:151: __current_metasprite = metasprite;
+      000216 5F               [ 4]  608 	ld	e, a
+      000217 55               [ 4]  609 	ld	d, l
+      000218 21r00r00         [12]  610 	ld	hl, #___current_metasprite
+      00021B 7B               [ 4]  611 	ld	a, e
+      00021C 22               [ 8]  612 	ld	(hl+), a
+      00021D 72               [ 8]  613 	ld	(hl), d
+                                    614 ;/opt/gbdk/include/gb/metasprites.h:152: __current_base_tile = base_tile;
+      00021E 21r00r00         [12]  615 	ld	hl, #___current_base_tile
+      000221 36 00            [12]  616 	ld	(hl), #0x00
+                                    617 ;/opt/gbdk/include/gb/metasprites.h:153: __current_base_prop = base_prop;
+      000223 21r00r00         [12]  618 	ld	hl, #___current_base_prop
+      000226 36 00            [12]  619 	ld	(hl), #0x00
+                                    620 ;/opt/gbdk/include/gb/metasprites.h:154: return __move_metasprite(base_sprite, (y << 8) | (uint8_t)x);
+      000228 50               [ 4]  621 	ld	d, b
+      000229 AF               [ 4]  622 	xor	a, a
+      00022A 47               [ 4]  623 	ld	b, a
+      00022B B1               [ 4]  624 	or	a, c
+      00022C 5F               [ 4]  625 	ld	e, a
+      00022D AF               [ 4]  626 	xor	a, a
+                                    627 ;src/player/player.c:49: move_metasprite_ex(ANIMATION_DATA.metasprite, 0, 0, 0, self->x, self->y);
+                                    628 ;src/player/player.c:50: }
+      00022E C3r00r00         [16]  629 	jp	___move_metasprite
+                                    630 ;src/player/player.c:52: void player_destroy(player_t *self) {
+                                    631 ;	---------------------------------
+                                    632 ; Function player_destroy
+                                    633 ; ---------------------------------
+      000231                        634 _player_destroy::
+                                    635 ;src/player/player.c:53: free(self);
+                                    636 ;src/player/player.c:54: }
+      000231 C3r00r00         [16]  637 	jp	_free
+                                    638 ;src/player/player.c:56: player_t *player_create(int x, int y) {
+                                    639 ;	---------------------------------
+                                    640 ; Function player_create
+                                    641 ; ---------------------------------
+      000234                        642 _player_create::
+      000234 E8 FA            [16]  643 	add	sp, #-6
+      000236 F8 04            [12]  644 	ldhl	sp,	#4
+      000238 79               [ 4]  645 	ld	a, c
+      000239 22               [ 8]  646 	ld	(hl+), a
+      00023A 70               [ 8]  647 	ld	(hl), b
+                                    648 ;src/player/player.c:57: player_t *player = malloc(sizeof(player_t));
+      00023B D5               [16]  649 	push	de
+      00023C 11 1E 00         [12]  650 	ld	de, #0x001e
+      00023F CDr00r00         [24]  651 	call	_malloc
+      000242 D1               [12]  652 	pop	de
+                                    653 ;src/player/player.c:58: player->x = x;
+      000243 69               [ 4]  654 	ld	l, c
+      000244 60               [ 4]  655 	ld	h, b
+      000245 7B               [ 4]  656 	ld	a, e
+      000246 22               [ 8]  657 	ld	(hl+), a
+      000247 72               [ 8]  658 	ld	(hl), d
+                                    659 ;src/player/player.c:59: player->y = y;
+      000248 59               [ 4]  660 	ld	e, c
+      000249 50               [ 4]  661 	ld	d, b
+      00024A 13               [ 8]  662 	inc	de
+      00024B 13               [ 8]  663 	inc	de
+      00024C F8 04            [12]  664 	ldhl	sp,	#4
+      00024E 2A               [ 8]  665 	ld	a, (hl+)
+      00024F 12               [ 8]  666 	ld	(de), a
+      000250 13               [ 8]  667 	inc	de
+      000251 7E               [ 8]  668 	ld	a, (hl)
+      000252 12               [ 8]  669 	ld	(de), a
+                                    670 ;src/player/player.c:60: player->xVelocity = 0;
+      000253 21 04 00         [12]  671 	ld	hl, #0x0004
+      000256 09               [ 8]  672 	add	hl, bc
+      000257 AF               [ 4]  673 	xor	a, a
+      000258 22               [ 8]  674 	ld	(hl+), a
+      000259 77               [ 8]  675 	ld	(hl), a
+                                    676 ;src/player/player.c:61: player->yVelocity = 0;
+      00025A 21 06 00         [12]  677 	ld	hl, #0x0006
+      00025D 09               [ 8]  678 	add	hl, bc
+      00025E AF               [ 4]  679 	xor	a, a
+      00025F 22               [ 8]  680 	ld	(hl+), a
+      000260 77               [ 8]  681 	ld	(hl), a
+                                    682 ;src/player/player.c:63: player->tileNumber = 9;
+      000261 21 08 00         [12]  683 	ld	hl, #0x0008
+      000264 09               [ 8]  684 	add	hl, bc
+      000265 33               [ 8]  685 	inc	sp
+      000266 33               [ 8]  686 	inc	sp
+      000267 E5               [16]  687 	push	hl
+      000268 3E 09            [ 8]  688 	ld	a, #0x09
+      00026A 22               [ 8]  689 	ld	(hl+), a
+      00026B 36 00            [12]  690 	ld	(hl), #0x00
+                                    691 ;src/player/player.c:64: player->state = IDLE;
+      00026D 21 0A 00         [12]  692 	ld	hl, #0x000a
+      000270 09               [ 8]  693 	add	hl, bc
+      000271 E5               [16]  694 	push	hl
+      000272 7D               [ 4]  695 	ld	a, l
+      000273 F8 04            [12]  696 	ldhl	sp,	#4
+      000275 77               [ 8]  697 	ld	(hl), a
+      000276 E1               [12]  698 	pop	hl
+      000277 7C               [ 4]  699 	ld	a, h
+      000278 F8 03            [12]  700 	ldhl	sp,	#3
+      00027A 32               [ 8]  701 	ld	(hl-), a
+      00027B 2A               [ 8]  702 	ld	a,	(hl+)
+      00027C 66               [ 8]  703 	ld	h, (hl)
+      00027D 6F               [ 4]  704 	ld	l, a
+      00027E AF               [ 4]  705 	xor	a, a
+      00027F 22               [ 8]  706 	ld	(hl+), a
+      000280 77               [ 8]  707 	ld	(hl), a
+                                    708 ;src/player/player.c:65: player->frame = 0;
+      000281 21 0C 00         [12]  709 	ld	hl, #0x000c
+      000284 09               [ 8]  710 	add	hl, bc
+      000285 AF               [ 4]  711 	xor	a, a
+      000286 22               [ 8]  712 	ld	(hl+), a
+      000287 77               [ 8]  713 	ld	(hl), a
+                                    714 ;src/player/player.c:66: player->timer = 0;
+      000288 21 0E 00         [12]  715 	ld	hl, #0x000e
+      00028B 09               [ 8]  716 	add	hl, bc
+      00028C AF               [ 4]  717 	xor	a, a
+      00028D 22               [ 8]  718 	ld	(hl+), a
+      00028E 77               [ 8]  719 	ld	(hl), a
+                                    720 ;src/player/player.c:68: player->walk_left = &player_walk_left;
+      00028F 21 12 00         [12]  721 	ld	hl, #0x0012
+      000292 09               [ 8]  722 	add	hl, bc
+      000293 5D               [ 4]  723 	ld	e, l
+      000294 54               [ 4]  724 	ld	d, h
+      000295 36r00            [12]  725 	ld	(hl), #<(_player_walk_left)
+      000297 13               [ 8]  726 	inc	de
+      000298 3Es00            [ 8]  727 	ld	a, #>(_player_walk_left)
+      00029A 12               [ 8]  728 	ld	(de), a
+                                    729 ;src/player/player.c:69: player->walk_right = &player_walk_right;
+      00029B 21 10 00         [12]  730 	ld	hl, #0x0010
+      00029E 09               [ 8]  731 	add	hl, bc
+      00029F 5D               [ 4]  732 	ld	e, l
+      0002A0 54               [ 4]  733 	ld	d, h
+      0002A1 36r13            [12]  734 	ld	(hl), #<(_player_walk_right)
+      0002A3 13               [ 8]  735 	inc	de
+      0002A4 3Es00            [ 8]  736 	ld	a, #>(_player_walk_right)
+      0002A6 12               [ 8]  737 	ld	(de), a
+                                    738 ;src/player/player.c:70: player->jump = &player_jump;
+      0002A7 21 14 00         [12]  739 	ld	hl, #0x0014
+      0002AA 09               [ 8]  740 	add	hl, bc
+      0002AB 5D               [ 4]  741 	ld	e, l
+      0002AC 54               [ 4]  742 	ld	d, h
+      0002AD 36r26            [12]  743 	ld	(hl), #<(_player_jump)
+      0002AF 13               [ 8]  744 	inc	de
+      0002B0 3Es00            [ 8]  745 	ld	a, #>(_player_jump)
+      0002B2 12               [ 8]  746 	ld	(de), a
+                                    747 ;src/player/player.c:72: player->update = &player_update;
+      0002B3 21 16 00         [12]  748 	ld	hl, #0x0016
+      0002B6 09               [ 8]  749 	add	hl, bc
+      0002B7 5D               [ 4]  750 	ld	e, l
+      0002B8 54               [ 4]  751 	ld	d, h
+      0002B9 36r4A            [12]  752 	ld	(hl), #<(_player_update)
+      0002BB 13               [ 8]  753 	inc	de
+      0002BC 3Es00            [ 8]  754 	ld	a, #>(_player_update)
+      0002BE 12               [ 8]  755 	ld	(de), a
+                                    756 ;src/player/player.c:73: player->draw = &player_draw;
+      0002BF 21 18 00         [12]  757 	ld	hl, #0x0018
+      0002C2 09               [ 8]  758 	add	hl, bc
+      0002C3 5D               [ 4]  759 	ld	e, l
+      0002C4 54               [ 4]  760 	ld	d, h
+      0002C5 36rFB            [12]  761 	ld	(hl), #<(_player_draw)
+      0002C7 13               [ 8]  762 	inc	de
+      0002C8 3Es01            [ 8]  763 	ld	a, #>(_player_draw)
+      0002CA 12               [ 8]  764 	ld	(de), a
+                                    765 ;src/player/player.c:74: player->animate = &player_animate;
+      0002CB 21 1A 00         [12]  766 	ld	hl, #0x001a
+      0002CE 09               [ 8]  767 	add	hl, bc
+      0002CF 5D               [ 4]  768 	ld	e, l
+      0002D0 54               [ 4]  769 	ld	d, h
+      0002D1 36rD2            [12]  770 	ld	(hl), #<(_player_animate)
+      0002D3 13               [ 8]  771 	inc	de
+      0002D4 3Es00            [ 8]  772 	ld	a, #>(_player_animate)
+      0002D6 12               [ 8]  773 	ld	(de), a
+                                    774 ;src/player/player.c:75: player->destroy = &player_destroy;
+      0002D7 21 1C 00         [12]  775 	ld	hl, #0x001c
+      0002DA 09               [ 8]  776 	add	hl, bc
+      0002DB 5D               [ 4]  777 	ld	e, l
+      0002DC 54               [ 4]  778 	ld	d, h
+      0002DD 36r31            [12]  779 	ld	(hl), #<(_player_destroy)
+      0002DF 13               [ 8]  780 	inc	de
+      0002E0 3Es02            [ 8]  781 	ld	a, #>(_player_destroy)
+      0002E2 12               [ 8]  782 	ld	(de), a
+                                    783 ;src/player/player.c:76: set_sprite_data(0, player->tileNumber, playerAnimationTable[player->state].animation);
+      0002E3 F8 02            [12]  784 	ldhl	sp,#2
+      0002E5 2A               [ 8]  785 	ld	a, (hl+)
+      0002E6 5F               [ 4]  786 	ld	e, a
+      0002E7 56               [ 8]  787 	ld	d, (hl)
+      0002E8 1A               [ 8]  788 	ld	a, (de)
+      0002E9 6F               [ 4]  789 	ld	l, a
+                                    790 ;	spillPairReg hl
+                                    791 ;	spillPairReg hl
+      0002EA 13               [ 8]  792 	inc	de
+      0002EB 1A               [ 8]  793 	ld	a, (de)
+      0002EC 67               [ 4]  794 	ld	h, a
+      0002ED 29               [ 8]  795 	add	hl, hl
+      0002EE 29               [ 8]  796 	add	hl, hl
+      0002EF 29               [ 8]  797 	add	hl, hl
+      0002F0 11r00r00         [12]  798 	ld	de, #_playerAnimationTable
+      0002F3 19               [ 8]  799 	add	hl, de
+      0002F4 23               [ 8]  800 	inc	hl
+      0002F5 23               [ 8]  801 	inc	hl
+      0002F6 5D               [ 4]  802 	ld	e, l
+      0002F7 54               [ 4]  803 	ld	d, h
+      0002F8 1A               [ 8]  804 	ld	a, (de)
+      0002F9 F8 02            [12]  805 	ldhl	sp,	#2
+      0002FB 22               [ 8]  806 	ld	(hl+), a
+      0002FC 13               [ 8]  807 	inc	de
+      0002FD 1A               [ 8]  808 	ld	a, (de)
+      0002FE 77               [ 8]  809 	ld	(hl), a
+      0002FF D1               [12]  810 	pop	de
+      000300 D5               [16]  811 	push	de
+      000301 1A               [ 8]  812 	ld	a, (de)
+      000302 F8 02            [12]  813 	ldhl	sp,	#2
+      000304 5E               [ 8]  814 	ld	e, (hl)
+      000305 23               [ 8]  815 	inc	hl
+      000306 56               [ 8]  816 	ld	d, (hl)
+      000307 D5               [16]  817 	push	de
+      000308 67               [ 4]  818 	ld	h, a
+      000309 2E 00            [ 8]  819 	ld	l, #0x00
+      00030B E5               [16]  820 	push	hl
+      00030C CDr00r00         [24]  821 	call	_set_sprite_data
+                                    822 ;src/player/player.c:77: return player;
+                                    823 ;src/player/player.c:78: }
+      00030F E8 0A            [16]  824 	add	sp, #10
+      000311 C9               [16]  825 	ret
+                                    826 	.area _CODE
+                                    827 	.area _INITIALIZER
+                                    828 	.area _CABS (ABS)

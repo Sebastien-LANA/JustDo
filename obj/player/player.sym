@@ -1,0 +1,42 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 1
+Hexadecimal [24-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =  002710 L
+    .__.ABS.                                                    =  000000 G
+    .__.CPU.                                                    =  000000 L
+    .__.H$L.                                                    =  000000 L
+    ___current_base_prop                                           ****** GX
+    ___current_base_tile                                           ****** GX
+    ___current_metasprite                                          ****** GX
+    ___move_metasprite                                             ****** GX
+    ___sdcc_call_hl                                                ****** GX
+    _free                                                          ****** GX
+    _malloc                                                        ****** GX
+    _playerAnimationTable                                          ****** GX
+  0 _player_animate                                                0000D2 GR
+  0 _player_create                                                 000234 GR
+  0 _player_destroy                                                000231 GR
+  0 _player_draw                                                   0001FB GR
+  0 _player_jump                                                   000026 GR
+  0 _player_update                                                 00004A GR
+  0 _player_walk_left                                              000000 GR
+  0 _player_walk_right                                             000013 GR
+    _set_sprite_data                                               ****** GX
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 2
+Hexadecimal [24-Bits]
+
+Area Table
+
+   0 _CODE                                      size    312   flags    0
+   1 _DATA                                      size      0   flags    0
+   2 _INITIALIZED                               size      0   flags    0
+   3 _DABS                                      size      0   flags    8
+   4 _HOME                                      size      0   flags    0
+   5 _GSINIT                                    size      0   flags    0
+   6 _GSFINAL                                   size      0   flags    0
+   7 _INITIALIZER                               size      0   flags    0
+   8 _CABS                                      size      0   flags    8
+
